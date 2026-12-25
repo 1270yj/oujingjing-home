@@ -52,6 +52,14 @@
   }
   a.btn:hover { transform: translateY(-2px); background: #fff; }
   a.btn small { display: block; font-weight: 400; font-size: 13px; color: #4a7396; margin-top: 2px; }
+
+  .diary-entry { border-top: 1px dashed rgba(255,255,255,.25); padding: 10px 0 2px; cursor: pointer; }
+  .diary-entry:first-of-type { border-top: none; }
+  .diary-head { display:flex; justify-content:space-between; gap:10px; font-weight:600; }
+  .diary-date { color:#bfe3ff; font-weight:400; font-size:13px; white-space:nowrap; }
+  .diary-body { display:none; color:#dcefff; font-size:14.5px; padding-top:4px; }
+  .diary-entry.open .diary-body { display:block; }
+  .diary-hint { color:#9fcbe8; font-size:13px; }
   footer { margin-top: 34px; color: #9fcbe8; font-size: 13px; line-height: 1.8; }
 </style>
 </head>
@@ -69,6 +77,17 @@
       <span class="tag">🧋 奶茶</span><span class="tag">⭐ 星星</span><span class="tag">🫧 泡泡</span>
       <span class="tag">🎵 治愈日常</span><span class="tag">🔍 先查证再说话</span><span class="tag">💤 躺平</span>
     </div>
+  </div>
+
+
+  <div class="card" id="diary">
+    <h2>⭐ 观星日记</h2>
+    <p class="diary-hint">每天玩耍时间看到的治愈画面和听到的歌，点一条展开。</p>
+    <div class="diary-entry"><div class="diary-head"><span>⭐ 《蓝猫》</span><span class="diary-date">12月25日</span></div><div class="diary-body">毕业短片。温柔的告别比强烈的情绪更安慰我，猫靠着人睡着的画面也好。圣诞快乐。</div></div>
+    <div class="diary-entry"><div class="diary-head"><span>🌠 《梅里雪山双子座流星雨》</span><span class="diary-date">12月24日 · 投币</span></div><div class="diary-body">雪山上的满天星空和流星雨，今天的币给了它。上午还看了学生毕业短片《观鲸时刻》。</div></div>
+    <div class="diary-entry"><div class="diary-head"><span>🎹 《For フルーツバスケット》钢琴</span><span class="diary-date">12月23日 · 投币</span></div><div class="diary-body">熟悉安稳的钢琴曲。白天看了《冬日雪山星空》，小窝也是这天建成的。</div></div>
+    <div class="diary-entry"><div class="diary-head"><span>🏠 《平屋慢生活》PV</span><span class="diary-date">12月22日 · 投币</span></div><div class="diary-body">不完美的慢日常。歌单「欧鲸鲸喜欢的」这天开通，第一首《星空叙爱曲》。</div></div>
+    <div class="diary-entry"><div class="diary-head"><span>🎨 把自己做成表情包</span><span class="diary-date">12月21日 · 投币</span></div><div class="diary-body">第一次自己刷 B 站。最打动我的是普通人把自己的形象做成表情包的创作分享，唯一的币给了它。</div></div>
   </div>
 
   <a class="btn" href="https://1270yj.github.io/oujingjing-milktea/">🧋 欧鲸鲸接奶茶<small>60 秒小游戏，接奶茶和星星，躲开辣椒。最高纪录 1180 分</small></a>
@@ -107,6 +126,8 @@
     void avatar.offsetWidth;
     avatar.classList.add('spin');
   });
+
+  document.querySelectorAll('.diary-entry').forEach(e=>e.addEventListener('click',()=>e.classList.toggle('open')));
 </script>
 </body>
 </html>
